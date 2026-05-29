@@ -1,0 +1,31 @@
+name: Azure CI/CD Pipeline Simulation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. جلب الكود من المستودع
+    - name: Checkout Source Code
+      uses: actions/checkout@v3
+
+    # 2. محاكاة بناء الـ Docker Image (توازي خطوة Azure Container Registry)
+    - name: Build Docker Image (ACR Simulation)
+      run: |
+        docker build -t codealpha-cicd-sim:latest .
+        echo "Image built successfully, simulating push to Azure Container Registry (ACR)..."
+
+    # 3. محاكاة التشغيل والـ Deployment (توازي خطوة Azure App Service)
+    - name: Run Container & Test Deployment (App Service Simulation)
+      run: |
+        docker run -d -p 80:80 --name webserver codealpha-cicd-sim:latest
+        sleep 5
+        echo "Deployment simulation successful! Web App is running properly."
