@@ -1,7 +1,11 @@
 FROM nginx:alpine
 
-# حذف الصفحة الافتراضية لـ Nginx لتفادي أي تعارض
+# تنظيف المجلد الافتراضي لـ Nginx لضمان عدم حدوث أي تعارض
 RUN rm -rf /usr/share/nginx/html/*
 
-# نسخ ملف index.html الخاص بك إلى المسار الصحيح
-COPY index.html /usr/share/nginx/html/index.html
+# نسخ الـ Dashboard الاحترافية إلى المسار الصحيح للسيرفر
+COPY public/ /usr/share/nginx/html/
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

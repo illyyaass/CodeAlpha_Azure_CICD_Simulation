@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha DevOps Production Cluster</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0b0f19; color: #f1f5f9; padding: 30px; margin: 0; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { color: #38bdf8; margin: 0; font-size: 28px; }
+        .badge { background: #10b981; color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; animation: pulse 2s infinite; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1xl)); gap: 20px; }
+        .card { background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); }
+        .card h3 { color: #94a3b8; margin-top: 0; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+        .metric { font-size: 36px; font-weight: bold; color: #38bdf8; margin: 15px 0; font-family: monospace; }
+        .console { background: #030712; padding: 15px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; color: #4ade80; font-size: 13px; height: 120px; overflow-y: hidden; line-height: 1.6; }
+        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>DevOps Production Cluster Dashboard</h1>
+                <p style="color: #64748b; margin: 5px 0 0 0;">Simulated Cloud Microservice via Nginx Web Server</p>
+            </div>
+            <div class="badge">● CLUSTER HEALTHY</div>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h3>CI/CD Pipeline Analytics</h3>
+                <div class="metric">GitHub Actions</div>
+                <p style="color: #4ade80;">✔ Build Phase: Success (17s)</p>
+                <p style="color: #4ade80;">✔ Azure ACR Push: Simulated</p>
+            </div>
+
+            <div class="card">
+                <h3>Container Performance</h3>
+                <div class="metric" id="cpu-load">CPU: 1.2%</div>
+                <p>Status: <span style="color: #4ade80; font-weight: bold;">Running (Replica 1/1)</span></p>
+                <p>Base Image: <span style="color: #fbbf24; font-weight: bold;">nginx:alpine</span></p>
+            </div>
+
+            <div class="card">
+                <h3>Live Web Server Logs</h3>
+                <div class="console" id="log-box">
+                    [INFO] Starting Nginx master process...<br>
+                    [INFO] Configuration reloaded successfully.<br>
+                    [SUCCESS] Bound to port 80 internally.<br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // كود تحريك المؤشرات المسؤولة عن جعل الـ Dashboard حية وديناميكية
+        setInterval(() => {
+            const cpu = (Math.random() * 3 + 0.5).toFixed(1);
+            document.getElementById('cpu-load').innerText = `CPU: ${cpu}%`;
+            
+            const logBox = document.getElementById('log-box');
+            const times = new Date().toLocaleTimeString();
+            logBox.innerHTML += `[GET] ${times} - HTTP/1.1 200 OK from localhost<br>`;
+            if(logBox.innerHTML.split('<br>').length > 6) {
+                logBox.innerHTML = logBox.innerHTML.split('<br>').slice(1).join('<br>');
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
